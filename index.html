@@ -145,7 +145,7 @@ document.getElementById("joinForm").addEventListener("submit", async e => {
   btn.disabled = true;
   try{
     const r = await fetch(VW.supabaseUrl + "/rest/v1/waitlist", {method:"POST",
-      headers:{apikey:VW.supabaseKey, Authorization:"Bearer " + VW.supabaseKey, "Content-Type":"application/json", Prefer:"return=minimal,resolution=ignore-duplicates"},
+      headers:{apikey:VW.supabaseKey, "Content-Type":"application/json", Prefer:"return=minimal,resolution=ignore-duplicates"},
       body: JSON.stringify({email})});
     if(!r.ok && r.status !== 409) throw new Error(r.status);
     msg("You’re on the list. We’ll write when it’s ready."); e.target.reset();

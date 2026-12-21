@@ -50,3 +50,9 @@ alter table public.waitlist enable row level security;
 
 drop policy if exists "join waitlist" on public.waitlist;
 create policy "join waitlist" on public.waitlist for insert to anon, authenticated with check (true);
+
+-- 4. Let the app and website reach these tables (row-level security above still limits what each person sees).
+grant usage on schema public to anon, authenticated;
+grant select, insert, delete on public.wishes to authenticated;
+grant select, insert, update, delete on public.selections to authenticated;
+grant insert on public.waitlist to anon, authenticated;
