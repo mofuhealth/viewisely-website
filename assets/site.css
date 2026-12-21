@@ -58,7 +58,7 @@ footer a{color:var(--mute)}
   --card:rgba(246,227,161,.06);--btn:#F6E3A1;--btn-ink:#1F2A44;
   --acc:#F6E3A1;--rose:#E58A5C;--b:rgba(246,227,161,.10);--bi:#FBF4DC;
   --n:rgba(246,227,161,.10);--ni:#EFE6C4;--s:rgba(246,227,161,.14);--si:#F6E3A1}
-html{background:#141B2D;min-height:100%;padding:12px}
+html{background:#141B2D;min-height:100%;padding:12px;overflow-x:hidden;overflow-y:auto}
 body{position:relative;min-height:calc(100vh - 24px);border-radius:34px;overflow:hidden;
   background:
     radial-gradient(1px 1px at 12% 18%,rgba(246,227,161,.35) 50%,transparent 51%),
