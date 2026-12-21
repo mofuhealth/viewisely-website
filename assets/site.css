@@ -51,3 +51,39 @@ footer a{color:var(--mute)}
 .sig .full{grid-column:1/-1}
 .aside{background:var(--card);border:1px dashed var(--line);border-radius:14px;padding:16px;margin-top:16px}
 .aside h3{margin:0 0 6px;font-size:16px}
+
+/* ---------- Calm blue, framed theme ---------- */
+:root{color-scheme:dark;
+  --bg:#1E3A6E;--ink:#F4F7FC;--mute:#BFCDE3;--line:rgba(255,255,255,.18);
+  --card:rgba(255,255,255,.07);--btn:#F6F0E8;--btn-ink:#1E3A6E;
+  --acc:#F2A27A;--rose:#E58A5C;--b:rgba(255,255,255,.10);--bi:#F4F7FC;
+  --n:rgba(255,255,255,.10);--ni:#DCE6F5;--s:rgba(140,200,255,.16);--si:#DCEBFF}
+html{background:linear-gradient(180deg,#9FB5D6,#7E98C0);min-height:100%;padding:12px}
+body{position:relative;min-height:calc(100vh - 24px);border-radius:34px;overflow:hidden;
+  background:
+    repeating-linear-gradient(90deg,rgba(255,255,255,.045) 0 2px,rgba(255,255,255,0) 2px 7px),
+    radial-gradient(120% 70% at 50% 0%,#3A66AE 0%,rgba(58,102,174,0) 60%),
+    linear-gradient(180deg,#2A4E8E 0%,#1E3A6E 55%,#18305C 100%);
+  box-shadow:0 0 0 10px rgba(255,255,255,.18),0 30px 60px -30px rgba(10,25,60,.6)}
+body::after{content:"";position:absolute;inset:10px;border-radius:26px;border:1px solid rgba(255,255,255,.16);pointer-events:none}
+.top{background:rgba(30,58,110,.55);border-bottom:1px solid var(--line);backdrop-filter:blur(10px)}
+.brand{color:var(--ink)}
+.brand svg{color:#E58A5C}
+.top nav a{color:var(--ink)}
+.top nav a.pillink{background:rgba(255,255,255,.10);border-color:rgba(255,255,255,.25)}
+.card{background:var(--card);border-color:var(--line);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.btn{box-shadow:0 8px 24px -12px rgba(0,0,0,.45)}
+.btn.ghost{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.28);color:var(--ink);box-shadow:none}
+input{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.25);color:var(--ink)}
+input::placeholder{color:#AFC0DA}
+.eyebrow{color:#F2A27A}
+.pill{background:rgba(255,255,255,.12);color:var(--ink)}
+.pill.b{background:rgba(242,162,122,.22);color:#FFE3D4}
+.pill.s{background:rgba(140,200,255,.18);color:#DCEBFF}
+.msg{background:rgba(140,200,255,.16);color:#E6F1FF}
+.msg.err{background:rgba(255,120,100,.18);color:#FFD9D1}
+footer{border-top-color:var(--line);color:var(--mute)}
+footer a{color:var(--mute)}
+.danger{color:#FFB4A6}
+a{color:#F2A27A}
+@media (max-width:640px){html{padding:6px}body{border-radius:24px;min-height:calc(100vh - 12px);box-shadow:0 0 0 6px rgba(255,255,255,.18)}body::after{inset:6px;border-radius:19px}}
