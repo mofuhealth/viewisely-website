@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="robots" content="noindex">
+<title>My wishes · Viewisely</title>
+<link rel="icon" href="../favicon.svg" type="image/svg+xml"><link rel="icon" href="../favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<link rel="stylesheet" href="../assets/site.css">
+<style>
+main{padding:44px 0 20px}
+h1{font-size:clamp(32px,6vw,46px);margin-bottom:10px}
+.lead{color:var(--mute);font-size:18px;margin:0 0 26px}
+.progress{display:flex;align-items:center;gap:14px;margin:24px 0 8px}
+.progress .track{flex:1;height:10px;border-radius:5px;background:var(--n);overflow:hidden}
+.progress .fill{height:100%;background:var(--rose);border-radius:5px}
+.progress b{font-weight:600;white-space:nowrap}
+h2.sub{font-size:24px;margin:44px 0 14px}
+.secs{display:grid;gap:12px}
+.secs .card{padding:18px 20px}
+.secs h3{font-size:18px;margin:0 0 8px;display:flex;justify-content:space-between;gap:10px}
+.secs h3 i{font-style:normal;font-size:13px;font-weight:600;color:var(--mute);background:var(--n);padding:3px 10px;border-radius:999px;align-self:flex-start;white-space:nowrap}
+.secs p{margin:0 0 6px}
+.secs .empty{color:var(--mute);font-style:italic}
+.gaps{margin:10px 0 0;padding-inline-start:20px}
+.services{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.services .card{display:flex;flex-direction:column;gap:8px}
+.services .card.on{border:2px solid var(--acc)}
+.services .card .price{font-size:34px;font-weight:500;letter-spacing:-.02em}
+.services .card .btn{margin-top:auto}
+.code{letter-spacing:.3em;font-size:22px;text-align:center}
+.blank{cursor:default}
+.footrow{display:flex;flex-wrap:wrap;gap:6px 22px;margin-top:40px;border-top:1px solid var(--line);padding-top:16px}
+@media (max-width:640px){.services{grid-template-columns:1fr}}
+</style>
+<script src="../assets/config.js"></script>
+<script src="../assets/supabase.js"></script>
+</head>
+<body>
+<header class="top"><div class="wrap" style="max-width:720px">
+  <a class="brand" href="../"><svg viewBox="0 0 100 118" aria-hidden="true"><path d="M5.5 4.5 L34.5 3.0 L65.5 42.0 L85.0 32.0 L95.5 46.0 L85.5 41.5 L80.5 57.0 L53.8 82.5 L60.5 115.0 L41.5 103.5 L32.0 70.5 L34.5 56.2 Z" fill="currentColor"/></svg>viewisely</a>
+  <button class="linkbtn" id="signOut" hidden>Sign out</button>
+</div></header>
+
+<main class="narrow" id="view" aria-live="polite"><p class="muted">Loading…</p></main>
+
+<footer><div class="wrap" style="max-width:720px">
+  <span>viewisely · wishes &amp; wills</span><a href="../privacy/">Privacy</a><a data-contact href="mailto:hello@viewisely.com">Contact</a><span>Not legal advice.</span>
+</div></footer>
+
+<script>
+/* Data the shared code reads. */
+let D = {};
+const get = p => p.split(".").reduce((o, k) => o == null ? undefined : o[k], D);
+const esc = v => String(v ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const t = v => String(v ?? "").trim();
+</script>
+<script src="../assets/core.js"></script>
+<script>
+const VW = window.VW || {};
+document.querySelectorAll("[data-contact]").forEach(a => a.href = "mailto:" + (VW.contactEmail || "hello@viewisely.com"));
+const $ = id => document.getElementById(id), view = $("view");
+const DEMO = new URLSearchParams(location.search).has("demo");
+const sb = (!DEMO && VW.supabaseUrl && window.supabase) ? window.supabase.createClient(VW.supabaseUrl, VW.supabaseKey) : null;
+const ST8 = {email:"", sent:0, row:null, choice:null, confirmDelete:0, msg:"", err:0};
+const note = () => ST8.msg ? `<p class="msg${ST8.err ? " err" : ""}">${esc(ST8.msg)}</p>` : "";
+const say = (m, err) => { ST8.msg = m; ST8.err = err ? 1 : 0 };
+
+/* ---------- signed out ---------- */
+function vSignIn(){
+  if(!sb && !DEMO) return `<h1>My wishes</h1><p class="lead">Signing in isn’t switched on yet. Please check back soon.</p>`;
+  if(ST8.sent) return `<h1>Check your email</h1>
+    <p class="lead">We sent a code to <b>${esc(ST8.email)}</b>. Type it below, or tap the link in the email on this device.</p>
+    <form id="codeForm" class="row"><input id="code" class="code" inputmode="numeric" autocomplete="one-time-code" maxlength="10" placeholder="123456" aria-label="Code from your email" required><button class="btn" type="submit">Open my wishes</button></form>
+    ${note()}
+    <p class="small" style="margin-top:18px"><button class="linkbtn" data-a="resend">Send a new code</button> &nbsp;·&nbsp; <button class="linkbtn" data-a="other">Use a different email</button></p>`;
+  return `<h1>My wishes</h1>
+  <p class="lead">Sign in with the email you used in the app. We’ll send you a code. No password needed.</p>
+  <form id="emailForm" class="row"><input id="email" type="email" required placeholder="you@example.com" autocomplete="email" aria-label="Your email" value="${esc(ST8.email)}"><button class="btn" type="submit">Email me a code</button></form>
+  ${note()}
+  <p class="small" style="margin-top:18px">Haven’t sent your wishes yet? Open the Viewisely app and tap <b>Send my wishes to Viewisely</b>.</p>`;
+}
+
+/* ---------- signed in ---------- */
+function vWishes(){
+  const row = ST8.row;
+  if(!row) return `<h1>Nothing here yet</h1><p class="lead">You’re signed in as <b>${esc(ST8.email)}</b>, but no wishes have been sent to this email.</p>
+    <p>Open the Viewisely app, tap <b>Send my wishes to Viewisely</b>, and use this same email.</p>${note()}`;
+  D = row.data || {};
+  const done = STEPS.filter(s => SUM[s.id]().length), missing = STEPS.filter(s => !SUM[s.id]().length);
+  const doc = willDoc(), gaps = (doc.match(/class="blank"/g) || []).length;
+  const me = t(get("people.me")).split(" ")[0];
+  const when = new Date(row.created_at).toLocaleDateString(undefined, {day:"numeric", month:"long", year:"numeric"});
+  const noKids = get("kids.has") === "No kids";
+  return `<h1>${me ? `Your wishes, ${esc(me)}` : "Your wishes"}</h1>
+  <p class="lead">Sent from the app on ${esc(when)}. To change anything, edit it in the app and send again.</p>
+  <div class="progress"><div class="track"><div class="fill" style="width:${Math.round(done.length / STEPS.length * 100)}%"></div></div><b>${done.length} of ${STEPS.length} sections</b></div>
+  ${missing.length ? `<div class="card" style="margin-top:18px"><b>Still to add</b><p class="small" style="margin:4px 0 0">${missing.map(s => esc(s.nav)).join(" · ")}</p></div>` : ""}
+
+  <h2 class="sub">In plain words</h2>
+  <div class="secs">${STEPS.map(s => { const o = SUM[s.id](); return `<div class="card"><h3>${esc(s.nav)}${o.length ? "" : "<i>Not added</i>"}</h3>${o.length && !(s.id === "kids" && noKids) ? pills(s.st) : ""}${o.length ? o.map(x => `<p>${esc(x)}</p>`).join("") : `<p class="empty">Nothing sent for this section.</p>`}</div>` }).join("")}</div>
+
+  <h2 class="sub">What your will could look like</h2>
+  <p class="muted" style="margin:0">${gaps ? `${gaps} ${gaps === 1 ? "gap" : "gaps"} to fill before your will can be written. We’ll ask about ${gaps === 1 ? "it" : "them"} when we prepare it.` : "Everything a will needs is here."}</p>
+  <article class="will">${doc}</article>
+  <p class="small">A preview only. It isn’t a legal document. Your real will is written in the right form for where you live.</p>
+
+  <h2 class="sub" id="choose">Choose your service</h2>
+  <div class="services">
+    <div class="card ${ST8.choice === "will" ? "on" : ""}">
+      <b style="font-size:19px">Your will</b>
+      <div class="price">${esc(VW.price || "$99")}</div>
+      <p class="small" style="margin:0">One time, founding price. Built from these wishes, reviewed by you, with guidance for signing day.</p>
+      ${ST8.choice === "will" ? `<p style="margin:6px 0 0;font-weight:600;color:var(--acc)">Chosen</p>` : `<button class="btn" data-a="choose" data-v="will">Choose this</button>`}
+    </div>
+    <div class="card">
+      <b style="font-size:19px">Will + medical documents</b>
+      <div class="price muted" style="font-size:22px;padding:8px 0">Coming later</div>
+      <p class="small" style="margin:0">Adds a living will and a health care power of attorney, built from your medical wishes.</p>
+    </div>
+  </div>
+  ${ST8.choice ? `<p class="msg">Your choice is saved. Payment isn’t open yet. We’ll email ${esc(ST8.email)} as soon as your will is ready to make. Nothing has been charged.</p>` : ""}
+  ${ST8.choice ? "" : note()}
+
+  <div class="footrow">
+    ${ST8.confirmDelete
+      ? `<p style="margin:0;flex-basis:100%"><b>Delete everything you’ve sent to Viewisely?</b> This removes it from our servers for good. Your wishes stay in the app on your phone.</p>
+         <button class="btn" data-a="delyes">Delete from Viewisely</button><button class="btn ghost" data-a="delno">Keep them</button>`
+      : `<button class="linkbtn danger" data-a="del">Delete my wishes from Viewisely</button>`}
+  </div>
+  ${ST8.choice ? note() : ""}`;
+}
+
+function render(){
+  const signed = !!ST8.user || (DEMO && ST8.demoIn);
+  $("signOut").hidden = !signed;
+  view.innerHTML = signed ? vWishes() : vSignIn();
+  bind();
+}
+
+function bind(){
+  $("emailForm")?.addEventListener("submit", async e => {
+    e.preventDefault(); ST8.email = $("email").value.trim(); await sendCode();
+  });
+  $("codeForm")?.addEventListener("submit", async e => {
+    e.preventDefault(); const token = $("code").value.replace(/\s/g, "");
+    const btn = e.target.querySelector("button"); btn.disabled = true;
+    if(DEMO){ ST8.demoIn = 1; ST8.user = null; await loadDemo(); return render() }
+    const { error } = await sb.auth.verifyOtp({ email: ST8.email, token, type: "email" });
+    if(error){ say("That code didn’t work. Check it, or send a new one.", 1); btn.disabled = false; return render() }
+    say(""); // session listener loads the wishes
+  });
+}
+
+async function sendCode(){
+  if(DEMO){ ST8.sent = 1; say(""); return render() }
+  const { error } = await sb.auth.signInWithOtp({ email: ST8.email, options: { emailRedirectTo: location.origin + "/my-wishes/", shouldCreateUser: true } });
+  if(error){ say(/rate|seconds/i.test(error.message) ? "Please wait a minute before asking for another code." : "We couldn’t send the code. Check the email address and try again.", 1); return render() }
+  ST8.sent = 1; say(""); render();
+}
+
+async function loadMine(){
+  const [w, c] = await Promise.all([
+    sb.from("wishes").select("data, created_at").order("created_at", { ascending: false }).limit(1),
+    sb.from("selections").select("service").maybeSingle(),
+  ]);
+  if(w.error) say("We couldn’t load your wishes. Please refresh the page.", 1);
+  ST8.row = w.data?.[0] || null; ST8.choice = c.data?.service || null;
+}
+
+async function loadDemo(){
+  ST8.email = ST8.email || "you@example.com";
+  ST8.row = { created_at: new Date().toISOString(), data: {
+    for:{mode:"Me and my partner"},
+    people:{me:"Alex Morgan", partner:"Sam", kids:[{name:"Lily",age:"7"},{name:"Max",age:"4"}], trusted:[{name:"Anna",rel:"sister"}]},
+    kids:{has:"Yes", guardian:"Anna", money:"Yes, someone manages it for them", manager:"Anna", age:"25"},
+    charge:{first:"Sam"},
+    gets:{rows:[{who:"Sam",share:"50%"},{who:"Lily",share:"25%"},{who:"Max",share:"25%"}], gone:"Goes to their children"},
+    items:[{item:"grandfather’s watch", who:"Max", why:"He always asked about it."}],
+    pets:{list:[{name:"Biscuit", carer:"Anna"}]},
+    funeral:{body:"Cremation", music:"Here Comes the Sun"},
+  }};
+}
+
+document.addEventListener("click", async e => {
+  const b = e.target.closest("[data-a]"); if(!b) return;
+  const a = b.dataset.a;
+  if(a === "resend") return sendCode();
+  if(a === "other"){ ST8.sent = 0; say(""); return render() }
+  if(a === "choose"){
+    b.disabled = true;
+    if(!DEMO){ const { error } = await sb.from("selections").upsert({ user_id: ST8.user.id, service: b.dataset.v, updated_at: new Date().toISOString() });
+      if(error){ say("We couldn’t save your choice. Please try again.", 1); return render() } }
+    ST8.choice = b.dataset.v; say(""); render(); $("choose").scrollIntoView({block:"start"}); return;
+  }
+  if(a === "del"){ ST8.confirmDelete = 1; return render() }
+  if(a === "delno"){ ST8.confirmDelete = 0; return render() }
+  if(a === "delyes"){
+    b.disabled = true;
+    if(!DEMO){
+      const r1 = await sb.from("wishes").delete().eq("user_id", ST8.user.id);
+      const r2 = await sb.from("selections").delete().eq("user_id", ST8.user.id);
+      if(r1.error || r2.error){ say("Something went wrong and not everything was deleted. Please try again.", 1); ST8.confirmDelete = 0; return render() }
+    }
+    ST8.row = null; ST8.choice = null; ST8.confirmDelete = 0; say("Deleted. Nothing you sent is stored with Viewisely any more."); return render();
+  }
+});
+
+$("signOut").addEventListener("click", async () => {
+  if(sb) await sb.auth.signOut();
+  Object.assign(ST8, {user:null, demoIn:0, row:null, choice:null, sent:0, confirmDelete:0}); say(""); render();
+});
+
+(async () => {
+  if(DEMO){ return render() }
+  if(!sb){ return render() }
+  sb.auth.onAuthStateChange((_ev, session) => {
+    const u = session?.user || null;
+    // Defer: Supabase asks that no other Supabase call runs inside this callback.
+    setTimeout(async () => {
+      if(u && u.id !== ST8.user?.id){ ST8.user = u; ST8.email = u.email; await loadMine(); render() }
+      else if(!u && ST8.user){ ST8.user = null; render() }
+    }, 0);
+  });
+  const { data } = await sb.auth.getSession();
+  if(!data.session) render();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Privacy · Viewisely</title>
+<link rel="icon" href="../favicon.svg" type="image/svg+xml"><link rel="icon" href="../favicon.ico" sizes="32x32">
+<link rel="stylesheet" href="../assets/site.css">
+<style>
+main{padding:50px 0 10px}
+h1{font-size:clamp(34px,6vw,48px);margin-bottom:8px}
+h2{font-size:22px;margin:38px 0 10px}
+p,li{color:var(--ink)}
+ul{padding-inline-start:22px}
+.summary{margin-top:26px}
+.summary li{margin-bottom:6px}
+</style>
+<script src="../assets/config.js"></script>
+</head>
+<body>
+<header class="top"><div class="wrap" style="max-width:720px">
+  <a class="brand" href="../"><svg viewBox="0 0 100 118" aria-hidden="true"><path d="M5.5 4.5 L34.5 3.0 L65.5 42.0 L85.0 32.0 L95.5 46.0 L85.5 41.5 L80.5 57.0 L53.8 82.5 L60.5 115.0 L41.5 103.5 L32.0 70.5 L34.5 56.2 Z" fill="currentColor"/></svg>viewisely</a>
+</div></header>
+<main class="narrow">
+<h1>Privacy</h1>
+<p class="small">Last updated 20 December 2026</p>
+
+<div class="card summary">
+  <b>The short version</b>
+  <ul>
+    <li>In the app, your wishes stay on your phone. We can’t see them.</li>
+    <li>If you choose to send them to Viewisely, only you can see them in your account.</li>
+    <li>We use them only to prepare your will when you ask us to. We never sell them or use them for advertising.</li>
+    <li>You can delete what you’ve sent at any time.</li>
+  </ul>
+</div>
+
+<h2>Who we are</h2>
+<p>Viewisely helps people write down their wishes and turn them into a will. In this policy, “we” means Viewisely. You can reach us at <a data-contact href="mailto:hello@viewisely.com">hello@viewisely.com</a>.</p>
+
+<h2>The app</h2>
+<p>Everything you write in the Viewisely app is saved on your phone only. The app has no account and no tracking, and it doesn’t send your wishes anywhere unless you tap <b>Send my wishes to Viewisely</b> and confirm with the code we email you. If you delete the app, or tap <b>Delete everything</b>, what’s on your phone is gone.</p>
+<p>If you use <b>Share with one person</b>, the note goes through your own Messages, Mail or WhatsApp. It doesn’t pass through us.</p>
+
+<h2>What we collect when you send your wishes</h2>
+<ul>
+  <li><b>Your email address</b>, to sign you in and to write to you about your will.</li>
+  <li><b>The sections you chose to send.</b> Before sending, you see every section and can leave any out. These can include names of family and friends, how you’d like your belongings shared, funeral wishes and medical wishes.</li>
+  <li><b>Your choice of service</b>, if you pick one on the website.</li>
+</ul>
+<p>Medical wishes are health information, which the law treats as especially sensitive. We only receive them if you leave that section in when you send, and we use them only to prepare the documents you ask for.</p>
+<p>If you join the waitlist on our home page, we keep only your email address, to tell you when the app is ready.</p>
+
+<h2>Why we use it</h2>
+<p>To show your wishes back to you, to prepare your will when you ask, and to contact you about it. We rely on your consent, which you give when you send, and on what we need to do to provide the service you choose. We don’t use your wishes for advertising, profiling or training software.</p>
+
+<h2>Where it’s kept and who can see it</h2>
+<p>Your wishes are stored with our database provider, Supabase, on servers in the European Union. They’re encrypted while being sent and while stored. Our database is set up so each signed-in person can read only their own wishes. We look at your wishes only to prepare your will or to help when you ask us to.</p>
+<p>We share your information only with the providers who run the service for us (hosting, database and email), and only as much as they need. We never sell it.</p>
+
+<h2>How long we keep it</h2>
+<p>Until you delete it. On the <a href="../my-wishes/">My wishes</a> page you can delete everything you’ve sent with one button. Your wishes stay in the app on your phone. To have your email address removed as well, write to us and we’ll do it.</p>
+
+<h2>Your rights</h2>
+<p>You can ask to see, correct, download or delete the information we hold about you, or withdraw your consent at any time. Write to <a data-contact href="mailto:hello@viewisely.com">hello@viewisely.com</a>. If you’re in the EU or UK and unhappy with how we’ve handled your information, you can complain to your local data protection authority.</p>
+
+<h2>Children</h2>
+<p>Viewisely is for adults. Information about children is only what a parent or guardian chooses to include, such as their names and who should care for them.</p>
+
+<h2>Changes</h2>
+<p>If we change this policy, we’ll update the date at the top. If a change affects wishes you’ve already sent, we’ll email you first.</p>
+</main>
+<footer><div class="wrap" style="max-width:720px">
+  <span>viewisely · wishes &amp; wills</span><a href="../">Home</a><a href="../my-wishes/">My wishes</a><span>Not legal advice.</span>
+</div></footer>
+<script>
+const c = (window.VW || {}).contactEmail || "hello@viewisely.com";
+document.querySelectorAll("[data-contact]").forEach(a => { a.href = "mailto:" + c; a.textContent = c });
+</script>
+</body>
+</html>

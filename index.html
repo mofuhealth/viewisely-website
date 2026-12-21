@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Viewisely · wishes &amp; wills</title>
+<meta name="description" content="A wish list for the people you love. Write down what you want, privately, then make it official when you’re ready.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="icon" href="favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="stylesheet" href="assets/site.css">
+<style>
+.hero{display:grid;grid-template-columns:1.15fr .85fr;gap:48px;align-items:center;padding:80px 0 70px}
+.hero h1{font-size:clamp(40px,6.4vw,72px);letter-spacing:-.035em;line-height:1.02}
+.hero h1 em{font-style:normal;color:var(--acc)}
+.hero p.lead{font-size:clamp(18px,2.2vw,21px);color:var(--mute);margin:22px 0 30px;max-width:30em}
+.dove{aspect-ratio:1;border-radius:36px;background:var(--b);display:grid;place-items:center}
+.dove svg{width:56%;height:auto}
+.sec{padding:70px 0;border-top:1px solid var(--line)}
+.sec h2{font-size:clamp(30px,4.2vw,46px);letter-spacing:-.03em;max-width:16em}
+.sec .intro{color:var(--mute);font-size:19px;max-width:36em;margin:16px 0 0}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:40px}
+.steps .card span{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--b);color:var(--bi);font-weight:600;margin-bottom:18px}
+.steps h3{font-size:21px;margin-bottom:8px}
+.steps p{margin:0;color:var(--mute)}
+.kinds{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:40px}
+.kinds .card p{margin:10px 0 0;color:var(--mute)}
+.kinds .pill{font-size:14px}
+.price-card{display:grid;grid-template-columns:1fr auto;gap:30px;align-items:center;margin-top:40px}
+.price{font-size:64px;font-weight:500;letter-spacing:-.03em;line-height:1}
+.price-card ul{margin:16px 0 0;padding-inline-start:20px;color:var(--mute)}
+.faq{margin-top:34px;display:grid;gap:10px;max-width:760px}
+.faq details{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:0 20px}
+.faq summary{cursor:pointer;font-weight:500;font-size:18px;padding:18px 0;list-style:none}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";float:right;color:var(--acc);font-size:22px;line-height:1}
+.faq details[open] summary::after{content:"–"}
+.faq p{margin:0 0 18px;color:var(--mute)}
+.join{max-width:560px;margin-top:30px}
+@media (max-width:820px){
+  .hero{grid-template-columns:1fr;padding:44px 0 50px;gap:34px}
+  .dove{max-width:340px;width:100%;margin:auto;order:-1;aspect-ratio:1.4}
+  .dove svg{width:34%}
+  .steps,.kinds{grid-template-columns:1fr}
+  .price-card{grid-template-columns:1fr}
+  .top nav a:not(.pillink){display:none}
+}
+</style>
+<script src="assets/config.js"></script>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="brand" href="./"><svg viewBox="0 0 100 118" aria-hidden="true"><path d="M5.5 4.5 L34.5 3.0 L65.5 42.0 L85.0 32.0 L95.5 46.0 L85.5 41.5 L80.5 57.0 L53.8 82.5 L60.5 115.0 L41.5 103.5 L32.0 70.5 L34.5 56.2 Z" fill="currentColor"/></svg>viewisely</a>
+  <nav><a href="#how">How it works</a> &nbsp; <a href="#price">Price</a> &nbsp; <a href="#faq">Questions</a> &nbsp; <a class="pillink" href="my-wishes/">My wishes</a></nav>
+</div></header>
+
+<main>
+<div class="wrap">
+  <section class="hero">
+    <div>
+      <p class="eyebrow">Wishes &amp; wills</p>
+      <h1>A wish list for the people you love. <em>Make it official when you’re ready.</em></h1>
+      <p class="lead">Write down who raises the kids, who takes the dog, who gets the ring and what you’d want said. Privately, at your own pace, in plain words.</p>
+      <div class="row"><a class="btn" href="#join">Get the app</a><a class="btn ghost" href="my-wishes/">I’ve sent my wishes</a></div>
+    </div>
+    <div class="dove" aria-hidden="true"><svg viewBox="0 0 100 118"><path d="M34.5 3.0 L65.5 42.0 L85.0 32.0 L95.5 46.0 L85.5 41.5 L80.5 57.0 L53.8 82.5 L60.5 115.0 L41.5 103.5 L32.0 70.5 L34.5 56.2 L5.5 4.5 L34.5 3.0 L34.5 56.2 L80.5 57.0 L57.0 70.5 L34.5 56.2" fill="none" stroke="var(--rose)" stroke-width="3.4" stroke-linejoin="round" stroke-linecap="round"/></svg></div>
+  </section>
+</div>
+
+<section class="sec" id="how"><div class="wrap">
+  <p class="eyebrow">How it works</p>
+  <h2>Start with what matters. The paperwork can wait.</h2>
+  <p class="intro">Most people put off a will because it feels heavy. Viewisely starts somewhere lighter: your wishes, in your own words.</p>
+  <div class="steps">
+    <div class="card"><span>1</span><h3>Write your wishes</h3><p>Short, calm questions on your iPhone. Skip anything, come back any time. It all stays on your phone.</p></div>
+    <div class="card"><span>2</span><h3>Send them when you’re ready</h3><p>Check exactly what’s included, confirm your email, and send. Your wishes appear here, in your account.</p></div>
+    <div class="card"><span>3</span><h3>Make it official</h3><p>We turn your wishes into a will in the right form for where you live. You review it, then sign with witnesses.</p></div>
+  </div>
+</div></section>
+
+<section class="sec"><div class="wrap">
+  <p class="eyebrow">Honest about the law</p>
+  <h2>Not every wish works the same way.</h2>
+  <p class="intro">We show you which wishes a will makes binding, which are guidance for your family, and which need their own document.</p>
+  <div class="kinds">
+    <div class="card"><span class="pill b">Becomes binding in your will</span><p>Who raises your children, who’s in charge, who gets what, and special gifts.</p></div>
+    <div class="card"><span class="pill">Guidance for your family</span><p>Funeral wishes, your pets’ care until it’s in your will, and letters to the people you love.</p></div>
+    <div class="card"><span class="pill s">Needs a separate document</span><p>Medical wishes need a living will and a health care power of attorney. We help you get ready for both.</p></div>
+  </div>
+</div></section>
+
+<section class="sec" id="price"><div class="wrap">
+  <p class="eyebrow">Price</p>
+  <h2>Writing your wishes is free. Making them official is one price.</h2>
+  <div class="card price-card">
+    <div>
+      <h3 style="font-size:24px">Your will</h3>
+      <ul><li>Built from the wishes you’ve already written. No new questionnaire.</li><li>Reviewed by you in plain words before anything is final.</li><li>Step-by-step guidance for signing day.</li></ul>
+      <p class="small" style="margin:14px 0 0">Founding price, paid once. Medical documents come later, as their own step.</p>
+    </div>
+    <div><div class="price" data-price>$99</div><p class="small" style="margin:6px 0 0">one time</p></div>
+  </div>
+</div></section>
+
+<section class="sec" id="faq"><div class="wrap">
+  <p class="eyebrow">Questions</p>
+  <h2>Good to know</h2>
+  <div class="faq">
+    <details><summary>Is the app a will?</summary><p>No. The app is where you write your wishes. They become a will only once they’re written up in the right form and signed with witnesses, the way the law where you live requires.</p></details>
+    <details><summary>Who can see my wishes?</summary><p>In the app, nobody: they stay on your phone. If you send them to Viewisely, only you can see them in your account, after signing in with your email. We never sell your information. You can delete what you’ve sent at any time.</p></details>
+    <details><summary>Do I have to send my wishes?</summary><p>No. The app works fully on its own. Sending is only for when you want to make it official.</p></details>
+    <details><summary>Is this legal advice?</summary><p>No. Viewisely helps you organise your wishes and prepare a will. For complicated situations, like a business, property in several countries or a family dispute, talk to a lawyer.</p></details>
+  </div>
+</div></section>
+
+<section class="sec" id="join"><div class="wrap">
+  <p class="eyebrow">Coming soon to iPhone</p>
+  <h2>Be first to try Viewisely.</h2>
+  <p class="intro">Leave your email and we’ll write when the app is ready. Nothing else, no newsletter.</p>
+  <form class="join row" id="joinForm">
+    <input type="email" id="joinEmail" required placeholder="you@example.com" autocomplete="email" aria-label="Your email">
+    <button class="btn" type="submit">Keep me posted</button>
+  </form>
+  <div id="joinMsg" aria-live="polite"></div>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+  <span>viewisely · wishes &amp; wills</span>
+  <a href="privacy/">Privacy</a>
+  <a href="my-wishes/">My wishes</a>
+  <a data-contact href="mailto:hello@viewisely.com">Contact</a>
+  <span>Not legal advice.</span>
+</div></footer>
+
+<script>
+const VW = window.VW || {};
+document.querySelectorAll("[data-price]").forEach(e => e.textContent = VW.price || "$99");
+document.querySelectorAll("[data-contact]").forEach(a => a.href = "mailto:" + (VW.contactEmail || "hello@viewisely.com"));
+const msg = (html, err) => { document.getElementById("joinMsg").innerHTML = `<p class="msg${err ? " err" : ""}">${html}</p>` };
+document.getElementById("joinForm").addEventListener("submit", async e => {
+  e.preventDefault();
+  const email = document.getElementById("joinEmail").value.trim(), btn = e.target.querySelector("button");
+  if(!VW.supabaseUrl){ msg("The waitlist isn’t switched on yet. Please try again soon.", 1); return }
+  btn.disabled = true;
+  try{
+    const r = await fetch(VW.supabaseUrl + "/rest/v1/waitlist", {method:"POST",
+      headers:{apikey:VW.supabaseKey, Authorization:"Bearer " + VW.supabaseKey, "Content-Type":"application/json", Prefer:"return=minimal,resolution=ignore-duplicates"},
+      body: JSON.stringify({email})});
+    if(!r.ok && r.status !== 409) throw new Error(r.status);
+    msg("You’re on the list. We’ll write when it’s ready."); e.target.reset();
+  }catch(err){ msg("That didn’t go through. Check your email address and try again.", 1) }
+  btn.disabled = false;
+});
+</script>
+</body>
+</html>
